@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Euzenos</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #000;
+    color: #c0c0c0;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.header {
+    background: linear-gradient(180deg, #1a0000 0%, #000 100%);
+    border-bottom: 2px solid #8b0000;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.title {
+    font-size: 42px;
+    color: #fff;
+    text-shadow: 0 0 20px #ff0033;
+    letter-spacing: 3px;
+}
+
+.center {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.big-btn {
+    background: transparent;
+    border: 2px solid #8b0000;
+    color: #ff0033;
+    padding: 20px 50px;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.big-btn:hover {
+    background: #8b0000;
+    color: #fff;
+    box-shadow: 0 0 20px #ff0033;
+    transform: scale(1.05);
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.95);
+    z-index: 9999;
+}
+
+.modal-content {
+    margin: 5% auto;
+    padding: 20px;
+    width: 80%;
+    max-width: 900px;
+    max-height: 80vh;
+    overflow-y: auto;
+    background: #050505;
+    border: 1px solid #8b0000;
+    box-shadow: 0 0 20px #ff0033;
+}
+
+.close {
+    color: #ff0033;
+    float: right;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.evidence-img {
+    width: 100%;
+    margin: 15px 0;
+    border: 1px solid #8b0000;
+}
+
+video.evidence-img {
+    max-height: 500px;
+}
+
+.label {
+    color: #ff0033;
+    font-size: 12px;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <div class="title">EUZENOS</div>
+</div>
+
+<div class="center">
+    <button class="big-btn" onclick="openEvidence([
+        'https://cdn.discordapp.com/attachments/1487163895708778590/1487164493342576860/8LB6fF5hiozya6t9q8GdPw.mp4?ex=69c8255d&is=69c6d3dd&hm=b7ee85f6ade7017f815ca458e152388a3c5161cca32b5406809b868638aada62&',
+        'https://cdn.discordapp.com/attachments/1487163895708778590/1487164494789476532/8H2zfTDFhp7lV8_W5PumCQ.mp4?ex=69c8255d&is=69c6d3dd&hm=4d962f34c141228148549c9435eb844e56924a14a9154086875f4fa8b87eae1d&',
+
+    ])">
+        VIEW ALL EVIDENCE
+    </button>
+</div>
+
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <div id="images"></div>
+    </div>
+</div>
+
+<script>
+function openEvidence(files) {
+    const container = document.getElementById("images");
+    container.innerHTML = "";
+
+    files.forEach((file, index) => {
+        const label = document.createElement("div");
+        label.className = "label";
+        label.innerText = "Evidence " + (index + 1);
+        container.appendChild(label);
+
+        if (file.includes(".mp4") || file.includes(".webm")) {
+            const video = document.createElement("video");
+            video.src = file;
+            video.controls = true;
+            video.className = "evidence-img";
+            container.appendChild(video);
+        } else {
+            const img = document.createElement("img");
+            img.src = file;
+            img.className = "evidence-img";
+            container.appendChild(img);
+        }
+    });
+
+    document.getElementById("modal").style.display = "block";
+}
+
+function closeModal() {
+    document.getElementById("modal").style.display = "none";
+}
+</script>
+
+</body>
+</html>
